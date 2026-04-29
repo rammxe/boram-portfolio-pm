@@ -20,8 +20,7 @@ const blurItems = document.querySelectorAll('.blurtext .blur-item');
 const blurtext = document.querySelector('.blurtext');
 const expandingCircle = document.querySelector('.expanding-circle');
 const waveSvg = document.querySelector('.wave-svg');
-const waveLetters = document.querySelector('.wave-letters');
-const scrollHint = document.querySelector('.scroll-hint');
+
 const projectsSection = document.getElementById('projects');
 
 let waveStarted = false;
@@ -120,11 +119,7 @@ function hideWave() {
     waveSvg.style.opacity = '0';
     waveSvg.style.visibility = 'hidden';
   }
-  if (waveLetters) {
-    waveLetters.style.transition = 'none';
-    waveLetters.style.opacity = '0';
-    waveLetters.style.visibility = 'hidden';
-  }
+
   if (heroContent) {
     heroContent.style.opacity = '0';
     heroContent.style.visibility = 'hidden';
@@ -244,12 +239,6 @@ function initScrollAnimation() {
             waveSvg.style.opacity = '1';
             waveSvg.style.visibility = 'visible';
           }
-          if (waveLetters) {
-            setTimeout(() => {
-              waveLetters.style.opacity = '1';
-              waveLetters.style.visibility = 'visible';
-            }, 600);
-          }
         },
       },
     );
@@ -273,7 +262,6 @@ function initScrollAnimation() {
       }
       if (progress > 0.01 && expandingCircle)
         expandingCircle.classList.add('show');
-      if (scrollHint) scrollHint.classList.toggle('hide', progress > 0.02);
 
       if (!autoTriggered && blurtext) {
         blurtext.style.opacity = progress > blurHideProgress ? '0' : '1';
@@ -294,12 +282,6 @@ function initScrollAnimation() {
           waveSvg.style.opacity = progress > waveShowProgress ? '1' : '0';
           waveSvg.style.visibility =
             progress > waveShowProgress ? 'visible' : 'hidden';
-        }
-        if (waveLetters) {
-          waveLetters.style.opacity =
-            progress > lettersShowProgress ? '1' : '0';
-          waveLetters.style.visibility =
-            progress > lettersShowProgress ? 'visible' : 'hidden';
         }
       }
     }
@@ -418,7 +400,7 @@ function initScrollAnimation() {
           const progress = self.progress;
           if (expandingCircle && progress > 0.01)
             expandingCircle.classList.add('show');
-          if (scrollHint) scrollHint.classList.toggle('hide', progress > 0.02);
+
           if (!autoTriggered && blurtext) {
             blurtext.style.opacity = progress > blurHideProgress ? '0' : '1';
             blurtext.style.visibility =
@@ -435,12 +417,7 @@ function initScrollAnimation() {
               waveSvg.style.visibility =
                 progress > waveShowProgress ? 'visible' : 'hidden';
             }
-            if (waveLetters) {
-              waveLetters.style.opacity =
-                progress > lettersShowProgress ? '1' : '0';
-              waveLetters.style.visibility =
-                progress > lettersShowProgress ? 'visible' : 'hidden';
-            }
+
             if (expandingCircle) {
               expandingCircle.style.visibility =
                 progress > 0.55 ? 'hidden' : 'visible';
@@ -497,12 +474,6 @@ function initScrollAnimation() {
         if (waveSvg) {
           waveSvg.style.opacity = '1';
           waveSvg.style.visibility = 'visible';
-        }
-        if (waveLetters) {
-          setTimeout(() => {
-            waveLetters.style.opacity = '1';
-            waveLetters.style.visibility = 'visible';
-          }, 600);
         }
       },
     });
@@ -1314,98 +1285,6 @@ function createSlideshowWithVideoEvents() {
   slideshow = new Slideshow(document.querySelector('.slideshow'));
 }
 
-function initIllustrationScroll() {
-  var gallerySection = document.querySelector('.gallery-section');
-  var items = document.querySelectorAll('.gallery-item');
-  var titleLeft = document.querySelector('.gallery-title-left');
-  var titleRight = document.querySelector('.gallery-title-right');
-  if (!gallerySection || !items.length) return;
-  gsap.set(titleLeft, { x: '-50vw' });
-  gsap.set(titleRight, { x: '50vw' });
-  var titleConfig = {
-    trigger: gallerySection,
-    start: 'top 95%',
-    end: 'top 10%',
-    scrub: 3,
-  };
-  gsap.to(titleLeft, { x: 0, ease: 'power3.out', scrollTrigger: titleConfig });
-  gsap.to(titleRight, { x: 0, ease: 'power3.out', scrollTrigger: titleConfig });
-  ScrollTrigger.create({
-    trigger: gallerySection,
-    start: 'top 80%',
-    end: 'bottom top',
-    onEnter: () => gallerySection.classList.add('active'),
-    onLeave: () => gallerySection.classList.remove('active'),
-    onEnterBack: () => gallerySection.classList.add('active'),
-    onLeaveBack: () => gallerySection.classList.remove('active'),
-  });
-  if (window.innerWidth <= 768) {
-    gsap.set(items, { clearProps: 'all' });
-    items.forEach(function (item) {
-      var img = item.querySelector('img');
-      gsap.set(img, { filter: 'grayscale(100%)' });
-      item.addEventListener('click', function () {
-        if (item.classList.contains('active')) {
-          item.classList.remove('active');
-          gsap.to(img, {
-            filter: 'grayscale(100%)',
-            duration: 0.4,
-            ease: 'power2.out',
-          });
-        } else {
-          item.classList.add('active');
-          gsap.to(img, {
-            filter: 'grayscale(0%)',
-            duration: 0.4,
-            ease: 'power2.out',
-          });
-        }
-      });
-    });
-    return;
-  }
-  gsap.set(items[0], { x: '-25vw', y: 0, scale: 1, zIndex: 1 });
-  gsap.set(items[1], { x: '0vw', y: 0, scale: 1, zIndex: 2 });
-  gsap.set(items[2], { x: '25vw', y: 0, scale: 1, zIndex: 1 });
-  gsap
-    .timeline({
-      scrollTrigger: {
-        trigger: gallerySection,
-        start: 'top top',
-        end: '+=300',
-        scrub: 0.3,
-        pin: true,
-      },
-    })
-    .to(items[0], { x: '-34vw', y: 0, scale: 1 }, 0)
-    .to(items[1], { x: '0vw', y: 0, scale: 1 }, 0)
-    .to(items[2], { x: '34vw', y: 0, scale: 1 }, 0);
-  items.forEach(function (item) {
-    item.addEventListener('mouseenter', function () {
-      gsap.to(item, {
-        scale: 1.1,
-        rotationY: 5,
-        rotationX: -3,
-        duration: 0.4,
-        ease: 'power2.out',
-        zIndex: 10,
-        overwrite: 'auto',
-      });
-    });
-    item.addEventListener('mouseleave', function () {
-      gsap.to(item, {
-        scale: 1,
-        rotationY: 0,
-        rotationX: 0,
-        duration: 0.4,
-        ease: 'power2.out',
-        zIndex: 1,
-        overwrite: 'auto',
-      });
-    });
-  });
-}
-
 function initContactAnimation() {
   var contactSection = document.getElementById('contact');
   if (!contactSection) return;
@@ -1519,18 +1398,11 @@ var slideshow;
 function init() {
   if (expandingCircle) gsap.set(expandingCircle, { scale: 0, force3D: true });
   if (waveSvg) gsap.set(waveSvg, { opacity: 0, visibility: 'hidden' });
-  if (waveLetters) gsap.set(waveLetters, { opacity: 0, visibility: 'hidden' });
   if (blurtext) {
     blurtext.style.opacity = '1';
     blurtext.style.visibility = 'visible';
   }
   blurItems.forEach((item) => item.classList.remove('active', 'past'));
-
-  var illWrap = document.querySelector('.ill-text-wrap');
-  if (illWrap) {
-    illWrap.style.opacity = '0';
-    illWrap.style.visibility = 'hidden';
-  }
 
   setTimeout(initHeroIntro, 500);
   initScrollAnimation();
@@ -1545,28 +1417,11 @@ function init() {
       end: 'bottom top',
       onEnter: function () {
         projectsSection.classList.add('active');
-        if (illWrap) {
-          illWrap.style.opacity = '0';
-          illWrap.style.visibility = 'hidden';
-        }
         if (!slideshow) setTimeout(createSlideshowWithVideoEvents, 100);
-      },
-      onLeave: () => {
-        if (illWrap) {
-          illWrap.style.opacity = '0';
-          illWrap.style.visibility = 'hidden';
-        }
-      },
-      onEnterBack: () => {
-        if (illWrap) {
-          illWrap.style.opacity = '0';
-          illWrap.style.visibility = 'hidden';
-        }
       },
     });
   }
 
-  initIllustrationScroll();
   initContactAnimation();
 }
 
